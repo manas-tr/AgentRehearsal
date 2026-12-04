@@ -2,7 +2,7 @@
 
 A test tool for workflows that write to a database. Define the starting records and expected changes in JSON, run the workflow, and compare the saved records. Use it to reproduce a bad write and keep a regression test for the fix.
 
-[Local setup](docs/LOCAL_SETUP.md) | [Deploy on Vercel](docs/DEPLOYMENT.md) | [Python example](examples/test_order_workflow.py)
+[We're Live! ](https://agentrehearsal.vercel.app/) | [Local setup](docs/LOCAL_SETUP.md) | [Deploy on Vercel](docs/DEPLOYMENT.md) | [Python example](examples/test_order_workflow.py)
 
 The web interface runs the included order and research workflows. The Python package also accepts your own workflow functions. Both use the same runner and checks.
 
