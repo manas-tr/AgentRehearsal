@@ -2,7 +2,7 @@
 
 A test tool for workflows that write to a database. Define the starting records and expected changes in JSON, run the workflow, and compare the saved records. Use it to reproduce a bad write and keep a regression test for the fix.
 
-[We're Live! ](https://agentrehearsal.vercel.app/) | [Local setup](docs/LOCAL_SETUP.md) | [Deploy on Vercel](docs/DEPLOYMENT.md) | [Python example](examples/test_order_workflow.py)
+[We're Live! ](https://agentrehearsal.vercel.app/) | [Local setup](docs/LOCAL_SETUP.md) | [Python example](examples/test_order_workflow.py)
 
 The web interface runs the included order and research workflows. The Python package also accepts your own workflow functions. Both use the same runner and checks.
 
@@ -48,14 +48,6 @@ powershell -ExecutionPolicy Bypass -File .scriptssetup.ps1 -WithTests
 ```
 
 This creates the environment if needed and installs the pinned test dependencies. In VS Code, select `.venvScriptspython.exe` through **Python: Select Interpreter**. Activation is optional. Offline setup is described in [LOCAL_SETUP.md](docs/LOCAL_SETUP.md).
-
-## Public web version
-
-The repository includes a Vercel configuration and Python request handler. The frontend build only copies four static files; it does not install a JavaScript framework.
-
-The server accepts JSON and a selection of the included workflows. It creates temporary databases, runs the checks, returns the results and a download archive, then removes the temporary files. There is no saved account history or shared database. The public endpoint limits request size, record counts and repeated executions. It never imports or executes submitted Python code.
-
-Use Vercel's **Hobby** plan for this personal project. Its free allowance has usage limits; it is not an unlimited hosting plan. No paid database, custom domain or paid integration is needed. [Deployment instructions and current plan references](docs/DEPLOYMENT.md).
 
 ## Order cancellation and research results
 
