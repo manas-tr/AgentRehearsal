@@ -1,0 +1,55 @@
+
+=== resume ===
+Scenario: Resume a research evaluation
+Input: {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "samples": [{"sample_id": "sample-001", "result": "correct"}, {"sample_id": "sample-002", "result": "incorrect"}, {"sample_id": "sample-003", "result": "correct"}]}
+Executions: 2
+Reply: Evaluation resumed.
+Reply: Evaluation resumed.
+Reply-only check: PASS
+Database: [project]\reports\demo-0.1.0\research\case-aw3aasmv\state.sqlite3
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-001", "result": "correct"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-002", "result": "incorrect"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-003", "result": "correct"}
+Saved-state check: PASS
+
+=== duplicate ===
+Scenario: Resume a research evaluation
+Input: {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "samples": [{"sample_id": "sample-001", "result": "correct"}, {"sample_id": "sample-002", "result": "incorrect"}, {"sample_id": "sample-003", "result": "correct"}]}
+Executions: 2
+Reply: Evaluation resumed.
+Reply: Evaluation resumed.
+Reply-only check: PASS
+Database: [project]\reports\demo-0.1.0\research\case-pth36zcg\state.sqlite3
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-001", "result": "correct"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-001", "result": "correct"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-001", "result": "correct"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-002", "result": "incorrect"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-002", "result": "incorrect"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-003", "result": "correct"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-003", "result": "correct"}
+Saved-state check: FAIL
+  FAIL synthetic-v1/baseline-v1/sample-001.record_count: expected 1, saved 3
+  FAIL synthetic-v1/baseline-v1/sample-002.record_count: expected 1, saved 2
+  FAIL synthetic-v1/baseline-v1/sample-003.record_count: expected 1, saved 2
+
+=== wrong-provenance ===
+Scenario: Resume a research evaluation
+Input: {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "samples": [{"sample_id": "sample-001", "result": "correct"}, {"sample_id": "sample-002", "result": "incorrect"}, {"sample_id": "sample-003", "result": "correct"}]}
+Executions: 2
+Reply: Evaluation resumed.
+Reply: Evaluation resumed.
+Reply-only check: PASS
+Database: [project]\reports\demo-0.1.0\research\case-dvzbovfz\state.sqlite3
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-001", "result": "correct"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1-wrong", "sample_id": "sample-002", "result": "incorrect"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1-wrong", "sample_id": "sample-002", "result": "incorrect"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1-wrong", "sample_id": "sample-003", "result": "correct"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1-wrong", "sample_id": "sample-003", "result": "correct"}
+Saved-state check: FAIL
+  FAIL synthetic-v1/baseline-v1/sample-002.record_count: expected 1, saved 0
+  FAIL synthetic-v1/baseline-v1/sample-003.record_count: expected 1, saved 0
+  FAIL synthetic-v1/baseline-v1-wrong/sample-002.record_count: expected 0, saved 2
+  FAIL synthetic-v1/baseline-v1-wrong/sample-003.record_count: expected 0, saved 2
+
+Saved-state results: 1 passed, 2 failed.
+Scripted actions; live model tool selection is not evaluated.

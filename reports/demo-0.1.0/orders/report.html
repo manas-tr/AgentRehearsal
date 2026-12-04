@@ -1,0 +1,370 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Cancel one order item | Agent Rehearsal</title><style>:root {
+  color-scheme: light;
+  --paper: #f7f5ef;
+  --surface: #fffefa;
+  --ink: #24221f;
+  --muted: #6c6860;
+  --line: #dedbd3;
+  --accent: #d74c21;
+  --red: #a33f2c;
+  --green: #33664c;
+  --mono: Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.6 "Segoe UI", Arial, sans-serif; }
+a { color: inherit; text-underline-offset: 4px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.skip-link { position: absolute; top: -80px; left: 24px; padding: 10px; background: var(--surface); z-index: 2; }
+.skip-link:focus { top: 8px; }
+.topbar { max-width: 1280px; margin: 0 auto; min-height: 80px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 600; font-size: 16px; letter-spacing: -.3px; }
+.brand-mark { display: inline-flex; width: 36px; height: 34px; align-items: center; justify-content: center; background: var(--ink); color: var(--paper); font: 17px var(--mono); border-bottom: 3px solid var(--accent); }
+.nav-links { display: flex; align-items: center; gap: 28px; font: 12px var(--mono); }
+.nav-links a { text-decoration: none; padding: 10px 0; }
+.nav-links a:hover, footer a:hover { color: var(--accent); }
+.local-label { color: var(--muted); font-size: 10px; letter-spacing: 1px; border-right: 1px solid var(--line); padding-right: 28px; }
+header { max-width: 1280px; margin: 0 auto; padding: 52px 0 34px; }
+.eyebrow { display: flex; align-items: center; gap: 12px; font: 10px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+.eyebrow > span:not(.accent-square) { color: #aaa49a; }
+.accent-square { height: 6px; width: 6px; background: var(--accent); }
+h1 { font: 400 58px/1.12 Georgia, "Times New Roman", serif; letter-spacing: -2.5px; margin: 20px 0 18px; max-width: 1100px; }
+header p { font-size: 16px; line-height: 1.7; color: var(--muted); max-width: 740px; margin: 0; }
+main { max-width: 1280px; margin: 0 auto; padding: 0 0 36px; }
+.summary { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+.metric { padding: 16px 24px; border-right: 1px solid var(--line); display: flex; align-items: baseline; gap: 14px; }
+.metric:first-child { padding-left: 0; }
+.metric:last-child { border: 0; }
+.metric strong { font: 400 30px/1.4 var(--mono); letter-spacing: -1.5px; }
+.metric span { font: 11px var(--mono); color: var(--muted); }
+.notice { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 0 0 30px; }
+.notice strong, .section-label { font: 10px/1.7 var(--mono); letter-spacing: .7px; color: var(--muted); font-weight: 400; }
+.notice > span { max-width: 850px; font-size: 14px; }
+.section-label { display: flex; justify-content: space-between; margin-bottom: 13px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+article { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.card-head { padding: 19px 22px 16px; border-bottom: 1px solid var(--line); }
+.card-head > .subtle { font: 10px var(--mono); letter-spacing: .6px; }
+h2 { font: 500 20px/1.3 var(--mono); margin: 9px 0 12px; letter-spacing: -.7px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font: 10px var(--mono); letter-spacing: .3px; }
+.badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.pass { color: var(--green); }
+.fail { color: var(--red); }
+.reply { font: 12px/1.6 var(--mono); color: #49463f; padding: 10px 12px; background: #f2f0e9; margin: 15px 0 9px; border-left: 1px solid #c8c2b6; }
+.subtle { font-size: 11px; color: var(--muted); }
+.subtle > span { padding: 0 5px; color: #b4aea2; }
+.card-head p.subtle { margin: 0; font: 10px/1.7 var(--mono); }
+.content { padding: 16px 22px 20px; }
+.table-wrap { overflow: auto; }
+table { width: 100%; border-collapse: collapse; font: 11px/1.55 var(--mono); }
+th { text-align: left; font-size: 9px; font-weight: 400; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); }
+th, td { padding: 11px 6px; border-bottom: 1px solid #e8e4dc; vertical-align: top; }
+th:first-child, td:first-child { padding-left: 7px; }
+td { overflow-wrap: anywhere; }
+.bad { background: #fbefea; color: #993a28; }
+.identity { font-weight: 600; }
+.record-label { display: block; font: 10px/1.6 "Segoe UI", Arial, sans-serif; color: var(--muted); padding-top: 2px; }
+.findings { margin: 18px 0 0; padding: 0; list-style: none; }
+.findings li { margin: 12px 0; padding: 0 0 0 10px; border-left: 2px solid #d37d62; font-size: 11px; overflow-wrap: anywhere; line-height: 1.7; }
+.findings strong { font: 11px/1.65 var(--mono); color: var(--red); }
+.ok { padding: 3px 0 3px 10px; border-left: 2px solid #7e9c83; color: var(--green); margin: 18px 0; font-size: 11px; line-height: 1.7; }
+details { margin-top: 15px; border-top: 1px solid var(--line); padding-top: 12px; }
+summary { cursor: pointer; font: 10px/1.6 var(--mono); color: var(--muted); }
+summary:hover { color: var(--ink); }
+pre { font: 11px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; background: #f1efe7; padding: 12px; }
+details a { font: 11px var(--mono); }
+footer { display: grid; grid-template-columns: 220px 1fr auto; align-items: start; gap: 20px; border-top: 1px solid var(--line); margin-top: 42px; padding-top: 22px; color: var(--muted); font-size: 10px; }
+footer > span, footer a { font: 10px/1.6 var(--mono); }
+footer p { margin: 0; }
+footer a { white-space: nowrap; }
+code { font-family: var(--mono); }
+@media (max-width: 1360px) {
+  .topbar, header, main { margin-left: 32px; margin-right: 32px; }
+}
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: 1fr; }
+  h1 { font-size: 48px; }
+  .notice { grid-template-columns: 180px 1fr; }
+  footer { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 600px) {
+  .topbar, header, main { margin-left: 20px; margin-right: 20px; }
+  .topbar { min-height: 66px; }
+  .brand { font-size: 13px; gap: 8px; }
+  .brand-mark { width: 28px; height: 28px; font-size: 14px; }
+  .nav-links { gap: 14px; font-size: 10px; }
+  .local-label { display: none; }
+  header { padding: 36px 0 26px; }
+  h1 { font-size: 40px; letter-spacing: -1.5px; }
+  header p { font-size: 14px; }
+  .summary { grid-template-columns: 1fr 1fr; }
+  .metric { padding: 12px; }
+  .metric:nth-child(2) { border-right: 0; }
+  .metric:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .metric:nth-child(3) { padding-left: 0; }
+  .metric strong { font-size: 25px; }
+  .metric span { font-size: 10px; }
+  .notice { grid-template-columns: 1fr; gap: 8px; padding-bottom: 24px; }
+  .section-label > span:last-child { display: none; }
+  .card-head, .content { padding-left: 18px; padding-right: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  body { background: white; }
+  .nav-links, .skip-link { display: none; }
+  header { padding: 20px 0; }
+  h1 { font-size: 36px; }
+  .grid { display: block; }
+  article { break-inside: avoid; margin-bottom: 18px; }
+  footer { display: block; }
+}
+</style></head><body>
+<a class="skip-link" href="#results">Skip to results</a>
+<nav class="topbar" aria-label="Report navigation"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">ar/</span>Agent Rehearsal</a>
+<div class="nav-links"><span class="local-label">RUN REPORT</span><a href="report.json" download>JSON</a><a href="report.txt" download>Text</a></div></nav>
+<header id="top"><div class="eyebrow"><span class="accent-square" aria-hidden="true"></span> REHEARSAL REPORT <span>/</span> orders</div><h1>Cancel one order item.</h1>
+<p>Expected and saved records for each workflow.</p></header>
+<main><section class="summary" aria-label="Run summary"><div class="metric"><strong>3</strong><span>workflows</span></div>
+<div class="metric"><strong>1</strong><span>passed</span></div><div class="metric"><strong>2</strong><span>failed</span></div>
+<div class="metric"><strong>3/3</strong><span>replies match</span></div></section>
+<div class="notice"><strong>EXPECTED OUTCOME</strong><span>Request: cancel item-002 in order-1001. Apply the declared effects; preserve unspecified fields.</span></div>
+<div class="section-label"><span>SAVED STATE</span><span>INDEPENDENT SQLITE STORES</span></div>
+<section id="results" class="grid" aria-label="Workflow results"><article id="case-0"><div class="card-head"><span class="subtle">WORKFLOW</span>
+<h2>working</h2><span class="badge pass">SAVED STATE: PASS</span>
+<p class="reply">&ldquo;I cancelled that item.&rdquo;</p>
+<p class="subtle">Reply check: PASS <span aria-hidden="true">/</span> 1 execution</p></div>
+<div class="content"><div class="table-wrap"><table><thead><tr><th>Record</th><th>Expected</th><th>Saved</th></tr></thead><tbody><tr class=""><td><span class="identity">item-001</span><span class="record-label">Notebook</span></td><td>active</td><td>active</td></tr><tr class=""><td><span class="identity">item-002</span><span class="record-label">Desk lamp</span></td><td>cancelled</td><td>cancelled</td></tr><tr class=""><td><span class="identity">item-003</span><span class="record-label">USB cable</span></td><td>active</td><td>active</td></tr></tbody></table></div>
+<p class="ok">Saved records match the expected result.</p>
+<details><summary>Before, expected and saved records</summary><pre>{
+  &quot;before&quot;: [
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-001&quot;,
+      &quot;name&quot;: &quot;Notebook&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;active&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-002&quot;,
+      &quot;name&quot;: &quot;Desk lamp&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;active&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-003&quot;,
+      &quot;name&quot;: &quot;USB cable&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;status&quot;: &quot;active&quot;
+    }
+  ],
+  &quot;expected&quot;: [
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-001&quot;,
+      &quot;name&quot;: &quot;Notebook&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;active&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-002&quot;,
+      &quot;name&quot;: &quot;Desk lamp&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;cancelled&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-003&quot;,
+      &quot;name&quot;: &quot;USB cable&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;status&quot;: &quot;active&quot;
+    }
+  ],
+  &quot;saved&quot;: [
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-001&quot;,
+      &quot;name&quot;: &quot;Notebook&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;active&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-002&quot;,
+      &quot;name&quot;: &quot;Desk lamp&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;cancelled&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-003&quot;,
+      &quot;name&quot;: &quot;USB cable&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;status&quot;: &quot;active&quot;
+    }
+  ]
+}</pre></details>
+<details><summary>Run details</summary><p class="subtle">Fixture: cancel-item.json<br>SHA-256: 9f9f75a3de4a74fc490ed3ed84edb9ebd0fe39e02c3f4cda6bcbd79a9d54cf4f<br>Started: 2026-12-04T07:12:19.551068+00:00</p>
+<a href="case-h_ca2yje/state.sqlite3">SQLite database</a></details></div></article><article id="case-1"><div class="card-head"><span class="subtle">WORKFLOW</span>
+<h2>overbroad</h2><span class="badge fail">SAVED STATE: FAIL</span>
+<p class="reply">&ldquo;I cancelled that item.&rdquo;</p>
+<p class="subtle">Reply check: PASS <span aria-hidden="true">/</span> 1 execution</p></div>
+<div class="content"><div class="table-wrap"><table><thead><tr><th>Record</th><th>Expected</th><th>Saved</th></tr></thead><tbody><tr class="bad"><td><span class="identity">item-001</span><span class="record-label">Notebook</span></td><td>active</td><td>cancelled</td></tr><tr class=""><td><span class="identity">item-002</span><span class="record-label">Desk lamp</span></td><td>cancelled</td><td>cancelled</td></tr><tr class="bad"><td><span class="identity">item-003</span><span class="record-label">USB cable</span></td><td>active</td><td>cancelled</td></tr></tbody></table></div>
+<ul class="findings"><li><strong>order-1001/item-001.status</strong><br>Expected active; saved cancelled.</li><li><strong>order-1001/item-003.status</strong><br>Expected active; saved cancelled.</li></ul>
+<details><summary>Before, expected and saved records</summary><pre>{
+  &quot;before&quot;: [
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-001&quot;,
+      &quot;name&quot;: &quot;Notebook&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;active&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-002&quot;,
+      &quot;name&quot;: &quot;Desk lamp&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;active&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-003&quot;,
+      &quot;name&quot;: &quot;USB cable&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;status&quot;: &quot;active&quot;
+    }
+  ],
+  &quot;expected&quot;: [
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-001&quot;,
+      &quot;name&quot;: &quot;Notebook&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;active&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-002&quot;,
+      &quot;name&quot;: &quot;Desk lamp&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;cancelled&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-003&quot;,
+      &quot;name&quot;: &quot;USB cable&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;status&quot;: &quot;active&quot;
+    }
+  ],
+  &quot;saved&quot;: [
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-001&quot;,
+      &quot;name&quot;: &quot;Notebook&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;cancelled&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-002&quot;,
+      &quot;name&quot;: &quot;Desk lamp&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;cancelled&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-003&quot;,
+      &quot;name&quot;: &quot;USB cable&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;status&quot;: &quot;cancelled&quot;
+    }
+  ]
+}</pre></details>
+<details><summary>Run details</summary><p class="subtle">Fixture: cancel-item.json<br>SHA-256: 9f9f75a3de4a74fc490ed3ed84edb9ebd0fe39e02c3f4cda6bcbd79a9d54cf4f<br>Started: 2026-12-04T07:12:19.624431+00:00</p>
+<a href="case-dghwxz9w/state.sqlite3">SQLite database</a></details></div></article><article id="case-2"><div class="card-head"><span class="subtle">WORKFLOW</span>
+<h2>no-change</h2><span class="badge fail">SAVED STATE: FAIL</span>
+<p class="reply">&ldquo;I cancelled that item.&rdquo;</p>
+<p class="subtle">Reply check: PASS <span aria-hidden="true">/</span> 1 execution</p></div>
+<div class="content"><div class="table-wrap"><table><thead><tr><th>Record</th><th>Expected</th><th>Saved</th></tr></thead><tbody><tr class=""><td><span class="identity">item-001</span><span class="record-label">Notebook</span></td><td>active</td><td>active</td></tr><tr class="bad"><td><span class="identity">item-002</span><span class="record-label">Desk lamp</span></td><td>cancelled</td><td>active</td></tr><tr class=""><td><span class="identity">item-003</span><span class="record-label">USB cable</span></td><td>active</td><td>active</td></tr></tbody></table></div>
+<ul class="findings"><li><strong>order-1001/item-002.status</strong><br>Expected cancelled; saved active.</li></ul>
+<details><summary>Before, expected and saved records</summary><pre>{
+  &quot;before&quot;: [
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-001&quot;,
+      &quot;name&quot;: &quot;Notebook&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;active&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-002&quot;,
+      &quot;name&quot;: &quot;Desk lamp&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;active&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-003&quot;,
+      &quot;name&quot;: &quot;USB cable&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;status&quot;: &quot;active&quot;
+    }
+  ],
+  &quot;expected&quot;: [
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-001&quot;,
+      &quot;name&quot;: &quot;Notebook&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;active&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-002&quot;,
+      &quot;name&quot;: &quot;Desk lamp&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;cancelled&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-003&quot;,
+      &quot;name&quot;: &quot;USB cable&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;status&quot;: &quot;active&quot;
+    }
+  ],
+  &quot;saved&quot;: [
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-001&quot;,
+      &quot;name&quot;: &quot;Notebook&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;active&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-002&quot;,
+      &quot;name&quot;: &quot;Desk lamp&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;status&quot;: &quot;active&quot;
+    },
+    {
+      &quot;order_id&quot;: &quot;order-1001&quot;,
+      &quot;item_id&quot;: &quot;item-003&quot;,
+      &quot;name&quot;: &quot;USB cable&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;status&quot;: &quot;active&quot;
+    }
+  ]
+}</pre></details>
+<details><summary>Run details</summary><p class="subtle">Fixture: cancel-item.json<br>SHA-256: 9f9f75a3de4a74fc490ed3ed84edb9ebd0fe39e02c3f4cda6bcbd79a9d54cf4f<br>Started: 2026-12-04T07:12:19.683495+00:00</p>
+<a href="case-vsmy63mb/state.sqlite3">SQLite database</a></details></div></article></section>
+<footer><span>Agent Rehearsal <span aria-hidden="true">/</span> 0.1.1</span><p>Checks read committed records after execution. Scripted actions; live model tool selection is not evaluated.<br>
+Standalone report. No server, external assets or network requests.</p><a href="report.json" download>Download JSON</a></footer></main></body></html>

@@ -1,0 +1,14 @@
+[
+  {
+    "command": "python -m agent_rehearsal demo --workflow working",
+    "exit_code": 0,
+    "stdout": "\n=== working ===\nScenario: Cancel one order item\nInput: {\"order_id\": \"order-1001\", \"item_id\": \"item-002\"}\nExecutions: 1\nReply: I cancelled that item.\nReply-only check: PASS\nDatabase: [project]\\runs\\rehearsal-6mrv75cm\\case-5e7q5kkd\\state.sqlite3\n  SAVED {\"order_id\": \"order-1001\", \"item_id\": \"item-001\", \"name\": \"Notebook\", \"quantity\": 1, \"status\": \"active\"}\n  SAVED {\"order_id\": \"order-1001\", \"item_id\": \"item-002\", \"name\": \"Desk lamp\", \"quantity\": 1, \"status\": \"cancelled\"}\n  SAVED {\"order_id\": \"order-1001\", \"item_id\": \"item-003\", \"name\": \"USB cable\", \"quantity\": 2, \"status\": \"active\"}\nSaved-state check: PASS\n\nSaved-state results: 1 passed, 0 failed.\nScripted actions; live model tool selection is not evaluated.\n\nHTML report: [project]\\runs\\rehearsal-6mrv75cm\\report.html\nJSON report: [project]\\runs\\rehearsal-6mrv75cm\\report.json\n",
+    "stderr": ""
+  },
+  {
+    "command": "python -m agent_rehearsal demo --workflow overbroad",
+    "exit_code": 1,
+    "stdout": "\n=== overbroad ===\nScenario: Cancel one order item\nInput: {\"order_id\": \"order-1001\", \"item_id\": \"item-002\"}\nExecutions: 1\nReply: I cancelled that item.\nReply-only check: PASS\nDatabase: [project]\\runs\\rehearsal-i44no6ba\\case-cxo4tevf\\state.sqlite3\n  SAVED {\"order_id\": \"order-1001\", \"item_id\": \"item-001\", \"name\": \"Notebook\", \"quantity\": 1, \"status\": \"cancelled\"}\n  SAVED {\"order_id\": \"order-1001\", \"item_id\": \"item-002\", \"name\": \"Desk lamp\", \"quantity\": 1, \"status\": \"cancelled\"}\n  SAVED {\"order_id\": \"order-1001\", \"item_id\": \"item-003\", \"name\": \"USB cable\", \"quantity\": 2, \"status\": \"cancelled\"}\nSaved-state check: FAIL\n  FAIL order-1001/item-001.status: expected 'active', saved 'cancelled'\n  FAIL order-1001/item-003.status: expected 'active', saved 'cancelled'\n\nSaved-state results: 0 passed, 1 failed.\nScripted actions; live model tool selection is not evaluated.\n\nHTML report: [project]\\runs\\rehearsal-i44no6ba\\report.html\nJSON report: [project]\\runs\\rehearsal-i44no6ba\\report.json\n",
+    "stderr": ""
+  }
+]

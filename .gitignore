@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+runs/
+build/
+dist/
+*.egg-info/
+wheelhouse/
+.release-work/
+.recording/
+node_modules/
+local-scenarios/
+public/
+.vercel/

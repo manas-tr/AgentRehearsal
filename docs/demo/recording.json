@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-12-04T07:16:06.427Z",
+  "planned_seconds": 75,
+  "actual_duration_seconds": 86.56,
+  "verified_with": "ffprobe; saved-state and exit-code frames inspected",
+  "file": "agent-rehearsal-demo.mp4",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "method": "Browser recording of generated reports and captured command output; silent, with captions.",
+  "command_evidence": "../../reports/demo-0.1.0/commands.json"
+}

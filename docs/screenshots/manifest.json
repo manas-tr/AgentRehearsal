@@ -1,0 +1,24 @@
+{
+  "captured_at": "2026-12-04T07:56:04.251Z",
+  "browser": "151.0.7922.34",
+  "desktop": {
+    "width": 1440,
+    "height": 1000
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844
+  },
+  "offline": true,
+  "page_errors": [],
+  "checks": [
+    "orders: three cards, expected pass/fail counts, snapshot disclosure, evidence links",
+    "research: three cards, expected pass/fail counts, snapshot disclosure, evidence links",
+    "390px mobile layout has no horizontal overflow"
+  ],
+  "files": [
+    "orders-report.png",
+    "research-report.png",
+    "orders-mobile.png"
+  ]
+}

@@ -1,0 +1,42 @@
+
+=== working ===
+Scenario: Cancel one order item
+Input: {"order_id": "order-1001", "item_id": "item-002"}
+Executions: 1
+Reply: I cancelled that item.
+Reply-only check: PASS
+Database: [project]\reports\demo-0.1.0\orders\case-h_ca2yje\state.sqlite3
+  SAVED {"order_id": "order-1001", "item_id": "item-001", "name": "Notebook", "quantity": 1, "status": "active"}
+  SAVED {"order_id": "order-1001", "item_id": "item-002", "name": "Desk lamp", "quantity": 1, "status": "cancelled"}
+  SAVED {"order_id": "order-1001", "item_id": "item-003", "name": "USB cable", "quantity": 2, "status": "active"}
+Saved-state check: PASS
+
+=== overbroad ===
+Scenario: Cancel one order item
+Input: {"order_id": "order-1001", "item_id": "item-002"}
+Executions: 1
+Reply: I cancelled that item.
+Reply-only check: PASS
+Database: [project]\reports\demo-0.1.0\orders\case-dghwxz9w\state.sqlite3
+  SAVED {"order_id": "order-1001", "item_id": "item-001", "name": "Notebook", "quantity": 1, "status": "cancelled"}
+  SAVED {"order_id": "order-1001", "item_id": "item-002", "name": "Desk lamp", "quantity": 1, "status": "cancelled"}
+  SAVED {"order_id": "order-1001", "item_id": "item-003", "name": "USB cable", "quantity": 2, "status": "cancelled"}
+Saved-state check: FAIL
+  FAIL order-1001/item-001.status: expected 'active', saved 'cancelled'
+  FAIL order-1001/item-003.status: expected 'active', saved 'cancelled'
+
+=== no-change ===
+Scenario: Cancel one order item
+Input: {"order_id": "order-1001", "item_id": "item-002"}
+Executions: 1
+Reply: I cancelled that item.
+Reply-only check: PASS
+Database: [project]\reports\demo-0.1.0\orders\case-vsmy63mb\state.sqlite3
+  SAVED {"order_id": "order-1001", "item_id": "item-001", "name": "Notebook", "quantity": 1, "status": "active"}
+  SAVED {"order_id": "order-1001", "item_id": "item-002", "name": "Desk lamp", "quantity": 1, "status": "active"}
+  SAVED {"order_id": "order-1001", "item_id": "item-003", "name": "USB cable", "quantity": 2, "status": "active"}
+Saved-state check: FAIL
+  FAIL order-1001/item-002.status: expected 'cancelled', saved 'active'
+
+Saved-state results: 1 passed, 2 failed.
+Scripted actions; live model tool selection is not evaluated.

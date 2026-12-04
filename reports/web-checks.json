@@ -1,0 +1,26 @@
+{
+  "version": "0.1.1",
+  "checked_at": "2026-12-04T07:52:16.990Z",
+  "environment": "local HTTP server using the Vercel handler",
+  "deployed_on_vercel": false,
+  "browser": "151.0.7922.34",
+  "passed": true,
+  "checks": [
+    "Order comparison executes three workflows and reports one pass and two failures",
+    "JSON and ZIP downloads contain generated run results",
+    "Single-workflow runs and stale result clearing",
+    "Edited case runs and HTML-like input renders as text",
+    "Invalid JSON displays an error without a result",
+    "Research comparison runs through the same endpoint",
+    "Desktop and 390px mobile layouts render without horizontal overflow"
+  ],
+  "page_errors": [],
+  "desktop_viewport": {
+    "width": 1440,
+    "height": 1100
+  },
+  "mobile_viewport": {
+    "width": 390,
+    "height": 844
+  }
+}

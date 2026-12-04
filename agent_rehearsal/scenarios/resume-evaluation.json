@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "name": "Resume a research evaluation",
+  "domain": "research",
+  "initial_state": [
+    {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-001", "result": "correct"}
+  ],
+  "input": {
+    "dataset_id": "synthetic-v1",
+    "model_id": "baseline-v1",
+    "samples": [
+      {"sample_id": "sample-001", "result": "correct"},
+      {"sample_id": "sample-002", "result": "incorrect"},
+      {"sample_id": "sample-003", "result": "correct"}
+    ]
+  },
+  "expected_effects": {
+    "updates": [],
+    "inserts": [
+      {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-002", "result": "incorrect"},
+      {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-003", "result": "correct"}
+    ]
+  },
+  "expected_reply": "Evaluation resumed.",
+  "repeat": 2
+}

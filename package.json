@@ -1,0 +1,13 @@
+{
+  "name": "agent-rehearsal-demo-tools",
+  "private": true,
+  "scripts": {
+    "screenshots": "node scripts/capture_demo.cjs",
+    "record": "node scripts/capture_demo.cjs --record",
+    "build": "node scripts/build_web.cjs",
+    "dev": "python scripts/serve_web.py"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

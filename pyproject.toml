@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools==78.1.0", "wheel==0.44.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-rehearsal"
+version = "0.1.1"
+description = "Check what a local workflow changed in saved records."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Manas Tripathi"}]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest==8.4.2"]
+
+[project.scripts]
+agent-rehearsal = "agent_rehearsal.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["agent_rehearsal*"]
+
+[tool.setuptools.package-data]
+agent_rehearsal = ["scenarios/*.json", "report.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "examples"]
+pythonpath = ["."]
+addopts = "-ra"

@@ -1,0 +1,112 @@
+{
+  "version": "0.1.1",
+  "verified_at": "2026-12-04T07:55:58.091328+00:00",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.6",
+  "network_blocked_during_tests_and_demo": true,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Create fresh virtual environment",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "Install cached test and build dependencies",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "Network guard is active",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "Fresh-copy standard-library tests",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "Fresh-copy pytest integration",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "Build installable wheel offline",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "Install wheel offline",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "Installed import outside source tree",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "Installed console entry point",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "Installed orders/working",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "Installed orders/overbroad",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "Installed orders/no-change",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "Installed research/resume",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "Installed research/duplicate",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "Installed research/wrong-provenance",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "Installed JSON scenario command",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "Malformed scenario exits two",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "passed": true
+    }
+  ]
+}

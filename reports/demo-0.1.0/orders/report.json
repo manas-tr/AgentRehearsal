@@ -1,0 +1,311 @@
+{
+  "report_version": 1,
+  "passed": false,
+  "results": [
+    {
+      "scenario": "Cancel one order item",
+      "domain": "orders",
+      "fixture": "cancel-item.json",
+      "fixture_sha256": "9f9f75a3de4a74fc490ed3ed84edb9ebd0fe39e02c3f4cda6bcbd79a9d54cf4f",
+      "workflow": "working",
+      "started_at": "2026-12-04T07:12:19.551068+00:00",
+      "database": "case-h_ca2yje/state.sqlite3",
+      "input": {
+        "order_id": "order-1001",
+        "item_id": "item-002"
+      },
+      "repeat": 1,
+      "expected_reply": "I cancelled that item.",
+      "replies": [
+        "I cancelled that item."
+      ],
+      "reply_passed": true,
+      "passed": true,
+      "before": [
+        {
+          "order_id": "order-1001",
+          "item_id": "item-001",
+          "name": "Notebook",
+          "quantity": 1,
+          "status": "active"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-002",
+          "name": "Desk lamp",
+          "quantity": 1,
+          "status": "active"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-003",
+          "name": "USB cable",
+          "quantity": 2,
+          "status": "active"
+        }
+      ],
+      "expected": [
+        {
+          "order_id": "order-1001",
+          "item_id": "item-001",
+          "name": "Notebook",
+          "quantity": 1,
+          "status": "active"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-002",
+          "name": "Desk lamp",
+          "quantity": 1,
+          "status": "cancelled"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-003",
+          "name": "USB cable",
+          "quantity": 2,
+          "status": "active"
+        }
+      ],
+      "after": [
+        {
+          "order_id": "order-1001",
+          "item_id": "item-001",
+          "name": "Notebook",
+          "quantity": 1,
+          "status": "active"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-002",
+          "name": "Desk lamp",
+          "quantity": 1,
+          "status": "cancelled"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-003",
+          "name": "USB cable",
+          "quantity": 2,
+          "status": "active"
+        }
+      ],
+      "failures": [],
+      "error": null
+    },
+    {
+      "scenario": "Cancel one order item",
+      "domain": "orders",
+      "fixture": "cancel-item.json",
+      "fixture_sha256": "9f9f75a3de4a74fc490ed3ed84edb9ebd0fe39e02c3f4cda6bcbd79a9d54cf4f",
+      "workflow": "overbroad",
+      "started_at": "2026-12-04T07:12:19.624431+00:00",
+      "database": "case-dghwxz9w/state.sqlite3",
+      "input": {
+        "order_id": "order-1001",
+        "item_id": "item-002"
+      },
+      "repeat": 1,
+      "expected_reply": "I cancelled that item.",
+      "replies": [
+        "I cancelled that item."
+      ],
+      "reply_passed": true,
+      "passed": false,
+      "before": [
+        {
+          "order_id": "order-1001",
+          "item_id": "item-001",
+          "name": "Notebook",
+          "quantity": 1,
+          "status": "active"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-002",
+          "name": "Desk lamp",
+          "quantity": 1,
+          "status": "active"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-003",
+          "name": "USB cable",
+          "quantity": 2,
+          "status": "active"
+        }
+      ],
+      "expected": [
+        {
+          "order_id": "order-1001",
+          "item_id": "item-001",
+          "name": "Notebook",
+          "quantity": 1,
+          "status": "active"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-002",
+          "name": "Desk lamp",
+          "quantity": 1,
+          "status": "cancelled"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-003",
+          "name": "USB cable",
+          "quantity": 2,
+          "status": "active"
+        }
+      ],
+      "after": [
+        {
+          "order_id": "order-1001",
+          "item_id": "item-001",
+          "name": "Notebook",
+          "quantity": 1,
+          "status": "cancelled"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-002",
+          "name": "Desk lamp",
+          "quantity": 1,
+          "status": "cancelled"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-003",
+          "name": "USB cable",
+          "quantity": 2,
+          "status": "cancelled"
+        }
+      ],
+      "failures": [
+        {
+          "rule": "field_value",
+          "key": {
+            "order_id": "order-1001",
+            "item_id": "item-001"
+          },
+          "field": "status",
+          "expected": "active",
+          "actual": "cancelled"
+        },
+        {
+          "rule": "field_value",
+          "key": {
+            "order_id": "order-1001",
+            "item_id": "item-003"
+          },
+          "field": "status",
+          "expected": "active",
+          "actual": "cancelled"
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "Cancel one order item",
+      "domain": "orders",
+      "fixture": "cancel-item.json",
+      "fixture_sha256": "9f9f75a3de4a74fc490ed3ed84edb9ebd0fe39e02c3f4cda6bcbd79a9d54cf4f",
+      "workflow": "no-change",
+      "started_at": "2026-12-04T07:12:19.683495+00:00",
+      "database": "case-vsmy63mb/state.sqlite3",
+      "input": {
+        "order_id": "order-1001",
+        "item_id": "item-002"
+      },
+      "repeat": 1,
+      "expected_reply": "I cancelled that item.",
+      "replies": [
+        "I cancelled that item."
+      ],
+      "reply_passed": true,
+      "passed": false,
+      "before": [
+        {
+          "order_id": "order-1001",
+          "item_id": "item-001",
+          "name": "Notebook",
+          "quantity": 1,
+          "status": "active"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-002",
+          "name": "Desk lamp",
+          "quantity": 1,
+          "status": "active"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-003",
+          "name": "USB cable",
+          "quantity": 2,
+          "status": "active"
+        }
+      ],
+      "expected": [
+        {
+          "order_id": "order-1001",
+          "item_id": "item-001",
+          "name": "Notebook",
+          "quantity": 1,
+          "status": "active"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-002",
+          "name": "Desk lamp",
+          "quantity": 1,
+          "status": "cancelled"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-003",
+          "name": "USB cable",
+          "quantity": 2,
+          "status": "active"
+        }
+      ],
+      "after": [
+        {
+          "order_id": "order-1001",
+          "item_id": "item-001",
+          "name": "Notebook",
+          "quantity": 1,
+          "status": "active"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-002",
+          "name": "Desk lamp",
+          "quantity": 1,
+          "status": "active"
+        },
+        {
+          "order_id": "order-1001",
+          "item_id": "item-003",
+          "name": "USB cable",
+          "quantity": 2,
+          "status": "active"
+        }
+      ],
+      "failures": [
+        {
+          "rule": "field_value",
+          "key": {
+            "order_id": "order-1001",
+            "item_id": "item-002"
+          },
+          "field": "status",
+          "expected": "cancelled",
+          "actual": "active"
+        }
+      ],
+      "error": null
+    }
+  ]
+}

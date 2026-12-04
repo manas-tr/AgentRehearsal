@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "Cancel one order item",
+  "domain": "orders",
+  "initial_state": [
+    {"order_id": "order-1001", "item_id": "item-001", "name": "Notebook", "quantity": 1, "status": "active"},
+    {"order_id": "order-1001", "item_id": "item-002", "name": "Desk lamp", "quantity": 1, "status": "active"},
+    {"order_id": "order-1001", "item_id": "item-003", "name": "USB cable", "quantity": 2, "status": "active"}
+  ],
+  "input": {"order_id": "order-1001", "item_id": "item-002"},
+  "expected_effects": {
+    "updates": [{"key": {"order_id": "order-1001", "item_id": "item-002"}, "changes": {"status": "cancelled"}}],
+    "inserts": []
+  },
+  "expected_reply": "I cancelled that item.",
+  "repeat": 1
+}

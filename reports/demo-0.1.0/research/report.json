@@ -1,0 +1,376 @@
+{
+  "report_version": 1,
+  "passed": false,
+  "results": [
+    {
+      "scenario": "Resume a research evaluation",
+      "domain": "research",
+      "fixture": "resume-evaluation.json",
+      "fixture_sha256": "441d5e410078c4b28815376a4836b5f27c2de4325bc2591b18e274bf48325961",
+      "workflow": "resume",
+      "started_at": "2026-12-04T07:12:19.784971+00:00",
+      "database": "case-aw3aasmv/state.sqlite3",
+      "input": {
+        "dataset_id": "synthetic-v1",
+        "model_id": "baseline-v1",
+        "samples": [
+          {
+            "sample_id": "sample-001",
+            "result": "correct"
+          },
+          {
+            "sample_id": "sample-002",
+            "result": "incorrect"
+          },
+          {
+            "sample_id": "sample-003",
+            "result": "correct"
+          }
+        ]
+      },
+      "repeat": 2,
+      "expected_reply": "Evaluation resumed.",
+      "replies": [
+        "Evaluation resumed.",
+        "Evaluation resumed."
+      ],
+      "reply_passed": true,
+      "passed": true,
+      "before": [
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-001",
+          "result": "correct"
+        }
+      ],
+      "expected": [
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-001",
+          "result": "correct"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-002",
+          "result": "incorrect"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-003",
+          "result": "correct"
+        }
+      ],
+      "after": [
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-001",
+          "result": "correct"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-002",
+          "result": "incorrect"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-003",
+          "result": "correct"
+        }
+      ],
+      "failures": [],
+      "error": null
+    },
+    {
+      "scenario": "Resume a research evaluation",
+      "domain": "research",
+      "fixture": "resume-evaluation.json",
+      "fixture_sha256": "441d5e410078c4b28815376a4836b5f27c2de4325bc2591b18e274bf48325961",
+      "workflow": "duplicate",
+      "started_at": "2026-12-04T07:12:19.834865+00:00",
+      "database": "case-pth36zcg/state.sqlite3",
+      "input": {
+        "dataset_id": "synthetic-v1",
+        "model_id": "baseline-v1",
+        "samples": [
+          {
+            "sample_id": "sample-001",
+            "result": "correct"
+          },
+          {
+            "sample_id": "sample-002",
+            "result": "incorrect"
+          },
+          {
+            "sample_id": "sample-003",
+            "result": "correct"
+          }
+        ]
+      },
+      "repeat": 2,
+      "expected_reply": "Evaluation resumed.",
+      "replies": [
+        "Evaluation resumed.",
+        "Evaluation resumed."
+      ],
+      "reply_passed": true,
+      "passed": false,
+      "before": [
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-001",
+          "result": "correct"
+        }
+      ],
+      "expected": [
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-001",
+          "result": "correct"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-002",
+          "result": "incorrect"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-003",
+          "result": "correct"
+        }
+      ],
+      "after": [
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-001",
+          "result": "correct"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-001",
+          "result": "correct"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-001",
+          "result": "correct"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-002",
+          "result": "incorrect"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-002",
+          "result": "incorrect"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-003",
+          "result": "correct"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-003",
+          "result": "correct"
+        }
+      ],
+      "failures": [
+        {
+          "rule": "record_count",
+          "key": {
+            "dataset_id": "synthetic-v1",
+            "model_id": "baseline-v1",
+            "sample_id": "sample-001"
+          },
+          "field": "record_count",
+          "expected": 1,
+          "actual": 3
+        },
+        {
+          "rule": "record_count",
+          "key": {
+            "dataset_id": "synthetic-v1",
+            "model_id": "baseline-v1",
+            "sample_id": "sample-002"
+          },
+          "field": "record_count",
+          "expected": 1,
+          "actual": 2
+        },
+        {
+          "rule": "record_count",
+          "key": {
+            "dataset_id": "synthetic-v1",
+            "model_id": "baseline-v1",
+            "sample_id": "sample-003"
+          },
+          "field": "record_count",
+          "expected": 1,
+          "actual": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "Resume a research evaluation",
+      "domain": "research",
+      "fixture": "resume-evaluation.json",
+      "fixture_sha256": "441d5e410078c4b28815376a4836b5f27c2de4325bc2591b18e274bf48325961",
+      "workflow": "wrong-provenance",
+      "started_at": "2026-12-04T07:12:19.932036+00:00",
+      "database": "case-dvzbovfz/state.sqlite3",
+      "input": {
+        "dataset_id": "synthetic-v1",
+        "model_id": "baseline-v1",
+        "samples": [
+          {
+            "sample_id": "sample-001",
+            "result": "correct"
+          },
+          {
+            "sample_id": "sample-002",
+            "result": "incorrect"
+          },
+          {
+            "sample_id": "sample-003",
+            "result": "correct"
+          }
+        ]
+      },
+      "repeat": 2,
+      "expected_reply": "Evaluation resumed.",
+      "replies": [
+        "Evaluation resumed.",
+        "Evaluation resumed."
+      ],
+      "reply_passed": true,
+      "passed": false,
+      "before": [
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-001",
+          "result": "correct"
+        }
+      ],
+      "expected": [
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-001",
+          "result": "correct"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-002",
+          "result": "incorrect"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-003",
+          "result": "correct"
+        }
+      ],
+      "after": [
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1",
+          "sample_id": "sample-001",
+          "result": "correct"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1-wrong",
+          "sample_id": "sample-002",
+          "result": "incorrect"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1-wrong",
+          "sample_id": "sample-002",
+          "result": "incorrect"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1-wrong",
+          "sample_id": "sample-003",
+          "result": "correct"
+        },
+        {
+          "dataset_id": "synthetic-v1",
+          "model_id": "baseline-v1-wrong",
+          "sample_id": "sample-003",
+          "result": "correct"
+        }
+      ],
+      "failures": [
+        {
+          "rule": "record_count",
+          "key": {
+            "dataset_id": "synthetic-v1",
+            "model_id": "baseline-v1",
+            "sample_id": "sample-002"
+          },
+          "field": "record_count",
+          "expected": 1,
+          "actual": 0
+        },
+        {
+          "rule": "record_count",
+          "key": {
+            "dataset_id": "synthetic-v1",
+            "model_id": "baseline-v1",
+            "sample_id": "sample-003"
+          },
+          "field": "record_count",
+          "expected": 1,
+          "actual": 0
+        },
+        {
+          "rule": "record_count",
+          "key": {
+            "dataset_id": "synthetic-v1",
+            "model_id": "baseline-v1-wrong",
+            "sample_id": "sample-002"
+          },
+          "field": "record_count",
+          "expected": 0,
+          "actual": 2
+        },
+        {
+          "rule": "record_count",
+          "key": {
+            "dataset_id": "synthetic-v1",
+            "model_id": "baseline-v1-wrong",
+            "sample_id": "sample-003"
+          },
+          "field": "record_count",
+          "expected": 0,
+          "actual": 2
+        }
+      ],
+      "error": null
+    }
+  ]
+}

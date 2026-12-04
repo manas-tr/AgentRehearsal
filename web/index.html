@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Run a workflow against test data and check which records changed.">
+  <title>Agent Rehearsal</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#case-form">Skip to runner</a>
+  <nav class="topbar" aria-label="Main navigation">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ar/</span>Agent Rehearsal</a>
+    <a href="#local-use">Use in Python</a>
+  </nav>
+  <main>
+    <header>
+      <p class="eyebrow">WORKFLOW TESTING</p>
+      <h1>Check what changed.</h1>
+      <p class="intro">Run a workflow against test records. Compare the saved state with the changes you expected.</p>
+    </header>
+    <section class="runner" aria-labelledby="runner-title">
+      <div class="section-heading"><h2 id="runner-title">Run a case</h2><span>Python / SQLite</span></div>
+      <form id="case-form">
+        <div class="controls">
+          <div><label for="scenario-select">Scenario</label><select id="scenario-select" disabled><option>Loading scenarios…</option></select></div>
+          <div><label for="workflow-select">Workflow</label><select id="workflow-select" disabled><option>All workflows</option></select></div>
+          <button id="run-button" type="submit" disabled>Run checks</button>
+        </div>
+        <p id="case-description" class="case-description">Loading the runner…</p>
+        <details id="editor"><summary>Edit scenario JSON</summary>
+          <div class="editor-head"><label for="scenario-json">Starting records, input and expected changes</label><button id="reset-button" class="text-button" type="button">Reset example</button></div>
+          <textarea id="scenario-json" rows="17" spellcheck="false" aria-describedby="editor-help"></textarea>
+          <p id="editor-help" class="small">Up to 30 records per list and 3 executions per workflow. Custom Python workflows run through the local package.</p>
+        </details>
+        <p class="small privacy">Cases are sent to the server for execution. Temporary databases are removed after each request. Use sample data, not private records.</p>
+      </form>
+      <p id="run-status" role="status" aria-live="polite"></p>
+      <p id="error" role="alert" hidden></p>
+    </section>
+    <section id="results" aria-labelledby="results-title" hidden>
+      <div class="results-heading"><div><h2 id="results-title">Results</h2><p id="result-summary"></p></div>
+        <div class="downloads"><button id="download-json" class="secondary" type="button">JSON</button><button id="download-archive" class="secondary" type="button">Download run</button></div>
+      </div>
+      <p class="small">The download includes the input case, HTML report and SQLite databases.</p>
+      <div id="result-cards" class="result-grid"></div>
+    </section>
+    <section id="local-use" class="local-use" aria-labelledby="local-title">
+      <div><h2 id="local-title">Use your own workflow</h2><p>The Python package runs custom functions against a fresh test database. Use the same checks in pytest or a release job.</p></div>
+      <pre><code>from agent_rehearsal import load_scenario, run_scenario
+
+result = run_scenario(
+    load_scenario("case.json"),
+    my_workflow,
+    output_dir,
+)
+result.assert_passed()</code></pre>
+    </section>
+    <footer><span>Agent Rehearsal</span><p>The web runner executes the included Python workflows. It does not call a language model.</p><span>0.1.1</span></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Release check | Agent Rehearsal</title><style>body{background:#112b26;color:#ecf2e9;margin:0;padding:44px;font:19px/1.6 Consolas,monospace}h1{font:32px system-ui;margin:0 0 12px}p{font:16px system-ui;color:#bdd5c5}pre{white-space:pre-wrap;padding:22px;border:1px solid #527264;border-radius:8px}</style><h1>Fail the check when saved state is wrong</h1><p>Selected lines from executed commands. Complete output is saved in commands.json.</p><pre>$ python -m agent_rehearsal demo --workflow working
+
+=== working ===
+Reply: I cancelled that item.
+Reply-only check: PASS
+Saved-state check: PASS
+Saved-state results: 1 passed, 0 failed.
+
+Exit code: 0</pre><pre>$ python -m agent_rehearsal demo --workflow overbroad
+
+=== overbroad ===
+Reply: I cancelled that item.
+Reply-only check: PASS
+Saved-state check: FAIL
+  FAIL order-1001/item-001.status: expected &#x27;active&#x27;, saved &#x27;cancelled&#x27;
+  FAIL order-1001/item-003.status: expected &#x27;active&#x27;, saved &#x27;cancelled&#x27;
+Saved-state results: 0 passed, 1 failed.
+
+Exit code: 1</pre></html>

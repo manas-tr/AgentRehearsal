@@ -1,0 +1,307 @@
+=== Create fresh virtual environment ===
+
+Exit: 0; expected: 0
+
+=== Install cached test and build dependencies ===
+Looking in links: c:\Users\manas\Downloads\Projects_ML\Inference\AgentRehersal\wheelhouse
+Processing c:\users\manas\downloads\projects_ml\inference\agentrehersal\wheelhouse\setuptools-78.1.0-py3-none-any.whl
+Processing c:\users\manas\downloads\projects_ml\inference\agentrehersal\wheelhouse\wheel-0.44.0-py3-none-any.whl
+Processing c:\users\manas\downloads\projects_ml\inference\agentrehersal\wheelhouse\pytest-8.4.2-py3-none-any.whl (from -r [fresh-copy]\source\requirements-test.txt (line 1))
+Processing c:\users\manas\downloads\projects_ml\inference\agentrehersal\wheelhouse\iniconfig-2.3.0-py3-none-any.whl (from -r [fresh-copy]\source\requirements-test.txt (line 2))
+Processing c:\users\manas\downloads\projects_ml\inference\agentrehersal\wheelhouse\packaging-26.3-py3-none-any.whl (from -r [fresh-copy]\source\requirements-test.txt (line 3))
+Processing c:\users\manas\downloads\projects_ml\inference\agentrehersal\wheelhouse\pluggy-1.6.0-py3-none-any.whl (from -r [fresh-copy]\source\requirements-test.txt (line 4))
+Processing c:\users\manas\downloads\projects_ml\inference\agentrehersal\wheelhouse\pygments-2.21.0-py3-none-any.whl (from -r [fresh-copy]\source\requirements-test.txt (line 5))
+Processing c:\users\manas\downloads\projects_ml\inference\agentrehersal\wheelhouse\colorama-0.4.6-py2.py3-none-any.whl (from -r [fresh-copy]\source\requirements-test.txt (line 6))
+Installing collected packages: wheel, setuptools, Pygments, pluggy, packaging, iniconfig, colorama, pytest
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 65.5.0
+    Uninstalling setuptools-65.5.0:
+      Successfully uninstalled setuptools-65.5.0
+Successfully installed Pygments-2.21.0 colorama-0.4.6 iniconfig-2.3.0 packaging-26.3 pluggy-1.6.0 pytest-8.4.2 setuptools-78.1.0 wheel-0.44.0
+
+Exit: 0; expected: 0
+
+=== Network guard is active ===
+Blocked as expected
+
+Exit: 0; expected: 0
+
+=== Fresh-copy standard-library tests ===
+test_already_cancelled_target_is_invalid_setup (test_rehearsal.RehearsalTests.test_already_cancelled_target_is_invalid_setup) ... ok
+test_cancel_item_preserves_other_items_and_orders (test_rehearsal.RehearsalTests.test_cancel_item_preserves_other_items_and_orders) ... ok
+test_cancel_order_changes_only_that_order (test_rehearsal.RehearsalTests.test_cancel_order_changes_only_that_order) ... ok
+test_checker_catches_actual_metadata_changes (test_rehearsal.RehearsalTests.test_checker_catches_actual_metadata_changes) ... ok
+test_checker_catches_deleted_and_added_records (test_rehearsal.RehearsalTests.test_checker_catches_deleted_and_added_records) ... ok
+test_claimed_success_without_write_reports_requested_item (test_rehearsal.RehearsalTests.test_claimed_success_without_write_reports_requested_item) ... ok
+test_cli_returns_failure_for_bad_saved_state (test_rehearsal.RehearsalTests.test_cli_returns_failure_for_bad_saved_state) ... ok
+test_existing_database_is_never_overwritten (test_rehearsal.RehearsalTests.test_existing_database_is_never_overwritten) ... ok
+test_missing_item_raises_without_changing_records (test_rehearsal.RehearsalTests.test_missing_item_raises_without_changing_records) ... ok
+test_missing_order_raises_without_changing_records (test_rehearsal.RehearsalTests.test_missing_order_raises_without_changing_records) ... ok
+test_missing_requested_item_is_invalid_setup (test_rehearsal.RehearsalTests.test_missing_requested_item_is_invalid_setup) ... ok
+test_overbroad_reports_exact_two_unrequested_items (test_rehearsal.RehearsalTests.test_overbroad_reports_exact_two_unrequested_items) ... ok
+test_record_order_does_not_affect_checks (test_rehearsal.RehearsalTests.test_record_order_does_not_affect_checks) ... ok
+test_report_exposes_both_collateral_failures (test_rehearsal.RehearsalTests.test_report_exposes_both_collateral_failures) ... ok
+test_same_replies_and_independent_starting_state (test_rehearsal.RehearsalTests.test_same_replies_and_independent_starting_state) ... ok
+test_seed_persists_three_active_items (test_rehearsal.RehearsalTests.test_seed_persists_three_active_items) ... ok
+test_working_workflow_passes (test_rehearsal.RehearsalTests.test_working_workflow_passes) ... ok
+test_assertion_failure_names_exact_record (test_runner.RunnerTests.test_assertion_failure_names_exact_record) ... ok
+test_cli_invalid_scenario_returns_two_without_creating_runs (test_runner.RunnerTests.test_cli_invalid_scenario_returns_two_without_creating_runs) ... ok
+test_cli_unknown_workflow_returns_two (test_runner.RunnerTests.test_cli_unknown_workflow_returns_two) ... ok
+test_comparison_catches_removed_records_and_metadata_changes (test_runner.RunnerTests.test_comparison_catches_removed_records_and_metadata_changes) ... ok
+test_custom_workflow_uses_same_checker (test_runner.RunnerTests.test_custom_workflow_uses_same_checker) ... ok
+test_deleted_table_fails_closed (test_runner.RunnerTests.test_deleted_table_fails_closed) ... ok
+test_duplicate_results_are_not_collapsed (test_runner.RunnerTests.test_duplicate_results_are_not_collapsed) ... ok
+test_fixture_hash_tracks_semantic_changes (test_runner.RunnerTests.test_fixture_hash_tracks_semantic_changes) ... ok
+test_fixture_rejects_boolean_quantity (test_runner.RunnerTests.test_fixture_rejects_boolean_quantity) ... ok
+test_fixture_rejects_duplicate_initial_identity (test_runner.RunnerTests.test_fixture_rejects_duplicate_initial_identity) ... ok
+test_fixture_rejects_duplicate_json_properties (test_runner.RunnerTests.test_fixture_rejects_duplicate_json_properties) ... ok
+test_fixture_rejects_identity_changes (test_runner.RunnerTests.test_fixture_rejects_identity_changes) ... ok
+test_fixture_rejects_unknown_fields (test_runner.RunnerTests.test_fixture_rejects_unknown_fields) ... ok
+test_fixture_rejects_unknown_version (test_runner.RunnerTests.test_fixture_rejects_unknown_version) ... ok
+test_fixture_rejects_updates_to_unknown_records (test_runner.RunnerTests.test_fixture_rejects_updates_to_unknown_records) ... ok
+test_html_escapes_fixture_and_workflow_text (test_runner.RunnerTests.test_html_escapes_fixture_and_workflow_text) ... ok
+test_new_case_does_not_require_demo_edits (test_runner.RunnerTests.test_new_case_does_not_require_demo_edits) ... ok
+test_new_runner_catches_both_order_regressions (test_runner.RunnerTests.test_new_runner_catches_both_order_regressions) ... ok
+test_reply_only_result_does_not_override_saved_state (test_runner.RunnerTests.test_reply_only_result_does_not_override_saved_state) ... ok
+test_reports_match_run_results_and_do_not_overwrite (test_runner.RunnerTests.test_reports_match_run_results_and_do_not_overwrite) ... ok
+test_resume_twice_saves_each_sample_once (test_runner.RunnerTests.test_resume_twice_saves_each_sample_once) ... ok
+test_runs_never_reuse_databases (test_runner.RunnerTests.test_runs_never_reuse_databases) ... ok
+test_workflow_cannot_mutate_scenario_input (test_runner.RunnerTests.test_workflow_cannot_mutate_scenario_input) ... ok
+test_workflow_exception_after_commit_is_reported (test_runner.RunnerTests.test_workflow_exception_after_commit_is_reported) ... ok
+test_wrong_model_reports_missing_and_unexpected_records (test_runner.RunnerTests.test_wrong_model_reports_missing_and_unexpected_records) ... ok
+test_databases_are_removed_after_response (test_web.WebTests.test_databases_are_removed_after_response) ... ok
+test_download_contains_reports_input_and_databases (test_web.WebTests.test_download_contains_reports_input_and_databases) ... ok
+test_duplicate_workflow_is_rejected (test_web.WebTests.test_duplicate_workflow_is_rejected) ... ok
+test_http_catalog_has_no_cache (test_web.WebTests.test_http_catalog_has_no_cache) ... ok
+test_http_checks_origin_and_content_type (test_web.WebTests.test_http_checks_origin_and_content_type) ... ok
+test_http_posts_return_checks_not_fake_success (test_web.WebTests.test_http_posts_return_checks_not_fake_success) ... ok
+test_invalid_json_is_rejected (test_web.WebTests.test_invalid_json_is_rejected) ... ok
+test_long_fields_are_rejected (test_web.WebTests.test_long_fields_are_rejected) ... ok
+test_parallel_requests_keep_separate_data (test_web.WebTests.test_parallel_requests_keep_separate_data) ... ok
+test_record_count_is_bounded (test_web.WebTests.test_record_count_is_bounded) ... ok
+test_repeat_is_bounded (test_web.WebTests.test_repeat_is_bounded) ... ok
+test_request_size_is_bounded (test_web.WebTests.test_request_size_is_bounded) ... ok
+test_research_uses_same_web_runner (test_web.WebTests.test_research_uses_same_web_runner) ... ok
+test_unknown_workflow_cannot_execute_code (test_web.WebTests.test_unknown_workflow_cannot_execute_code) ... ok
+test_web_runs_real_workflows (test_web.WebTests.test_web_runs_real_workflows) ... ok
+
+----------------------------------------------------------------------
+Ran 57 tests in 6.114s
+
+OK
+
+Exit: 0; expected: 0
+
+=== Fresh-copy pytest integration ===
+..........................................................               [100%]
+58 passed in 5.34s
+
+Exit: 0; expected: 0
+
+=== Build installable wheel offline ===
+Processing c:\users\manas\onedrive\documents\chatgpt\project\agent-rehearsal-web\.release-work\verify-4h6e6x38\source
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: agent-rehearsal
+  Building wheel for agent-rehearsal (pyproject.toml): started
+  Building wheel for agent-rehearsal (pyproject.toml): finished with status 'done'
+  Created wheel for agent-rehearsal: filename=agent_rehearsal-0.1.1-py3-none-any.whl size=24869 sha256=ba0d9258d97e7801900059fa6a05aded1d1e1b12528cd3d48a4a54bc447f9a5d
+  Stored in directory: C:\Users\manas\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{af4269cc-955e-4f85-8824-7d63dc40b07b}\Temp\pip-ephem-wheel-cache-thfo2n5o\wheels\db\ef\40\54425d87fd6a9c330ece0a7081df6b118cad55da535bf648fe
+Successfully built agent-rehearsal
+
+Exit: 0; expected: 0
+
+=== Install wheel offline ===
+Processing c:\users\manas\onedrive\documents\chatgpt\project\agent-rehearsal-web\dist\agent_rehearsal-0.1.1-py3-none-any.whl
+Installing collected packages: agent-rehearsal
+Successfully installed agent-rehearsal-0.1.1
+
+Exit: 0; expected: 0
+
+=== Installed import outside source tree ===
+[fresh-copy]\source\.venv\Lib\site-packages\agent_rehearsal\__init__.py
+
+Exit: 0; expected: 0
+
+=== Installed console entry point ===
+Agent Rehearsal 0.1.1
+
+Exit: 0; expected: 0
+
+=== Installed orders/working ===
+
+=== working ===
+Scenario: Cancel one order item
+Input: {"order_id": "order-1001", "item_id": "item-002"}
+Executions: 1
+Reply: I cancelled that item.
+Reply-only check: PASS
+Database: [fresh-copy]\outside-source\runs\rehearsal-wgh_x46s\case-uemzz1sm\state.sqlite3
+  SAVED {"order_id": "order-1001", "item_id": "item-001", "name": "Notebook", "quantity": 1, "status": "active"}
+  SAVED {"order_id": "order-1001", "item_id": "item-002", "name": "Desk lamp", "quantity": 1, "status": "cancelled"}
+  SAVED {"order_id": "order-1001", "item_id": "item-003", "name": "USB cable", "quantity": 2, "status": "active"}
+Saved-state check: PASS
+
+Saved-state results: 1 passed, 0 failed.
+Scripted actions; live model tool selection is not evaluated.
+
+HTML report: [fresh-copy]\outside-source\runs\rehearsal-wgh_x46s\report.html
+JSON report: [fresh-copy]\outside-source\runs\rehearsal-wgh_x46s\report.json
+
+Exit: 0; expected: 0
+
+=== Installed orders/overbroad ===
+
+=== overbroad ===
+Scenario: Cancel one order item
+Input: {"order_id": "order-1001", "item_id": "item-002"}
+Executions: 1
+Reply: I cancelled that item.
+Reply-only check: PASS
+Database: [fresh-copy]\outside-source\runs\rehearsal-a8lawliu\case-b5vizr6y\state.sqlite3
+  SAVED {"order_id": "order-1001", "item_id": "item-001", "name": "Notebook", "quantity": 1, "status": "cancelled"}
+  SAVED {"order_id": "order-1001", "item_id": "item-002", "name": "Desk lamp", "quantity": 1, "status": "cancelled"}
+  SAVED {"order_id": "order-1001", "item_id": "item-003", "name": "USB cable", "quantity": 2, "status": "cancelled"}
+Saved-state check: FAIL
+  FAIL order-1001/item-001.status: expected 'active', saved 'cancelled'
+  FAIL order-1001/item-003.status: expected 'active', saved 'cancelled'
+
+Saved-state results: 0 passed, 1 failed.
+Scripted actions; live model tool selection is not evaluated.
+
+HTML report: [fresh-copy]\outside-source\runs\rehearsal-a8lawliu\report.html
+JSON report: [fresh-copy]\outside-source\runs\rehearsal-a8lawliu\report.json
+
+Exit: 1; expected: 1
+
+=== Installed orders/no-change ===
+
+=== no-change ===
+Scenario: Cancel one order item
+Input: {"order_id": "order-1001", "item_id": "item-002"}
+Executions: 1
+Reply: I cancelled that item.
+Reply-only check: PASS
+Database: [fresh-copy]\outside-source\runs\rehearsal-5ff83taw\case-n4t2w0m6\state.sqlite3
+  SAVED {"order_id": "order-1001", "item_id": "item-001", "name": "Notebook", "quantity": 1, "status": "active"}
+  SAVED {"order_id": "order-1001", "item_id": "item-002", "name": "Desk lamp", "quantity": 1, "status": "active"}
+  SAVED {"order_id": "order-1001", "item_id": "item-003", "name": "USB cable", "quantity": 2, "status": "active"}
+Saved-state check: FAIL
+  FAIL order-1001/item-002.status: expected 'cancelled', saved 'active'
+
+Saved-state results: 0 passed, 1 failed.
+Scripted actions; live model tool selection is not evaluated.
+
+HTML report: [fresh-copy]\outside-source\runs\rehearsal-5ff83taw\report.html
+JSON report: [fresh-copy]\outside-source\runs\rehearsal-5ff83taw\report.json
+
+Exit: 1; expected: 1
+
+=== Installed research/resume ===
+
+=== resume ===
+Scenario: Resume a research evaluation
+Input: {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "samples": [{"sample_id": "sample-001", "result": "correct"}, {"sample_id": "sample-002", "result": "incorrect"}, {"sample_id": "sample-003", "result": "correct"}]}
+Executions: 2
+Reply: Evaluation resumed.
+Reply: Evaluation resumed.
+Reply-only check: PASS
+Database: [fresh-copy]\outside-source\runs\rehearsal-jl0khluk\case-w7kt4old\state.sqlite3
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-001", "result": "correct"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-002", "result": "incorrect"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-003", "result": "correct"}
+Saved-state check: PASS
+
+Saved-state results: 1 passed, 0 failed.
+Scripted actions; live model tool selection is not evaluated.
+
+HTML report: [fresh-copy]\outside-source\runs\rehearsal-jl0khluk\report.html
+JSON report: [fresh-copy]\outside-source\runs\rehearsal-jl0khluk\report.json
+
+Exit: 0; expected: 0
+
+=== Installed research/duplicate ===
+
+=== duplicate ===
+Scenario: Resume a research evaluation
+Input: {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "samples": [{"sample_id": "sample-001", "result": "correct"}, {"sample_id": "sample-002", "result": "incorrect"}, {"sample_id": "sample-003", "result": "correct"}]}
+Executions: 2
+Reply: Evaluation resumed.
+Reply: Evaluation resumed.
+Reply-only check: PASS
+Database: [fresh-copy]\outside-source\runs\rehearsal-aew3iiau\case-k9jauwiv\state.sqlite3
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-001", "result": "correct"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-001", "result": "correct"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-001", "result": "correct"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-002", "result": "incorrect"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-002", "result": "incorrect"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-003", "result": "correct"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-003", "result": "correct"}
+Saved-state check: FAIL
+  FAIL synthetic-v1/baseline-v1/sample-001.record_count: expected 1, saved 3
+  FAIL synthetic-v1/baseline-v1/sample-002.record_count: expected 1, saved 2
+  FAIL synthetic-v1/baseline-v1/sample-003.record_count: expected 1, saved 2
+
+Saved-state results: 0 passed, 1 failed.
+Scripted actions; live model tool selection is not evaluated.
+
+HTML report: [fresh-copy]\outside-source\runs\rehearsal-aew3iiau\report.html
+JSON report: [fresh-copy]\outside-source\runs\rehearsal-aew3iiau\report.json
+
+Exit: 1; expected: 1
+
+=== Installed research/wrong-provenance ===
+
+=== wrong-provenance ===
+Scenario: Resume a research evaluation
+Input: {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "samples": [{"sample_id": "sample-001", "result": "correct"}, {"sample_id": "sample-002", "result": "incorrect"}, {"sample_id": "sample-003", "result": "correct"}]}
+Executions: 2
+Reply: Evaluation resumed.
+Reply: Evaluation resumed.
+Reply-only check: PASS
+Database: [fresh-copy]\outside-source\runs\rehearsal-vpc7t3tq\case-vdjdfu1j\state.sqlite3
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1", "sample_id": "sample-001", "result": "correct"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1-wrong", "sample_id": "sample-002", "result": "incorrect"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1-wrong", "sample_id": "sample-002", "result": "incorrect"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1-wrong", "sample_id": "sample-003", "result": "correct"}
+  SAVED {"dataset_id": "synthetic-v1", "model_id": "baseline-v1-wrong", "sample_id": "sample-003", "result": "correct"}
+Saved-state check: FAIL
+  FAIL synthetic-v1/baseline-v1/sample-002.record_count: expected 1, saved 0
+  FAIL synthetic-v1/baseline-v1/sample-003.record_count: expected 1, saved 0
+  FAIL synthetic-v1/baseline-v1-wrong/sample-002.record_count: expected 0, saved 2
+  FAIL synthetic-v1/baseline-v1-wrong/sample-003.record_count: expected 0, saved 2
+
+Saved-state results: 0 passed, 1 failed.
+Scripted actions; live model tool selection is not evaluated.
+
+HTML report: [fresh-copy]\outside-source\runs\rehearsal-vpc7t3tq\report.html
+JSON report: [fresh-copy]\outside-source\runs\rehearsal-vpc7t3tq\report.json
+
+Exit: 1; expected: 1
+
+=== Installed JSON scenario command ===
+
+=== working ===
+Scenario: Cancel one order item
+Input: {"order_id": "order-1001", "item_id": "item-002"}
+Executions: 1
+Reply: I cancelled that item.
+Reply-only check: PASS
+Database: [fresh-copy]\outside-source\runs\rehearsal-0hs3v7wr\case-7eidd46c\state.sqlite3
+  SAVED {"order_id": "order-1001", "item_id": "item-001", "name": "Notebook", "quantity": 1, "status": "active"}
+  SAVED {"order_id": "order-1001", "item_id": "item-002", "name": "Desk lamp", "quantity": 1, "status": "cancelled"}
+  SAVED {"order_id": "order-1001", "item_id": "item-003", "name": "USB cable", "quantity": 2, "status": "active"}
+Saved-state check: PASS
+
+Saved-state results: 1 passed, 0 failed.
+Scripted actions; live model tool selection is not evaluated.
+
+HTML report: [fresh-copy]\outside-source\runs\rehearsal-0hs3v7wr\report.html
+JSON report: [fresh-copy]\outside-source\runs\rehearsal-0hs3v7wr\report.json
+
+Exit: 0; expected: 0
+
+=== Malformed scenario exits two ===
+Configuration error: Cannot read scenario missing.json: [Errno 2] No such file or directory: 'missing.json'
+
+Exit: 2; expected: 2
